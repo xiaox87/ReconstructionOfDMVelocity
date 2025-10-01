@@ -1,0 +1,31 @@
+{
+    "main_config":{"model":"Unet3d_example",
+                   "get_dataloader":"cic_data_test",
+                   "device_num":0,
+                   "loss_path_add_str":"ThisIsStrExample"},
+
+    "hyperparam_config":{"n_trials": 30,
+                         "calculate_loss_type": "final_average", 
+                         "using_test_as_criterion": true, 
+                         "using_train_as_criterion": false, 
+                         "using_time_as_criterion": false, 
+                         "calculate_loss_final_epochs_num":100,
+                         "study_name": "high_density_recon", 
+                         "sampler": "TPEsampler"},
+
+    "model_config":{"input_channels_num":3,
+                    "output_channels_num":3},
+                    
+    "train_config":{"loss_func": null, 
+                    "optimizer": null, 
+                    "epochs": 10000,
+                    "save_different_epoch_model":false,
+                    "interrupt_early":true},
+
+    "dataloader_config":{"device": null,
+                         "batch_size_test":1,
+                         "bn_type": "divide",
+                         "test_max_len":30,
+                         "bn_y_num":300}
+}
+  

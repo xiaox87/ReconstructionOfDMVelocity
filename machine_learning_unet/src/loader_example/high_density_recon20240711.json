@@ -1,0 +1,41 @@
+{
+    "main_config":{"model":"UNet_basic",
+                   "get_dataloader":"cic_data",
+                   "device_num":0,
+                   "loss_path_add_str":"high_density_recon"},
+
+    "hyperparam_config":{"n_trials": 30,
+                         "calculate_loss_type": "final_average", 
+                         "using_test_as_criterion": true, 
+                         "using_train_as_criterion": false, 
+                         "using_time_as_criterion": false, 
+                         "calculate_loss_final_epochs_num":100,
+                         "study_name": "high_density_recon", 
+                         "sampler": "TPEsampler"},
+
+    "model_config":{"input_channels_number":4,
+                    "output_channels_number":1},
+                    
+    "train_config":{"loss_func": null, 
+                    "optimizer": null, 
+                    "epochs": 10000,
+                    "save_different_epoch_model":false,
+                    "interrupt_early":true},
+
+    "dataloader_config":{"device": null,
+                         "batch_size_test":1,
+                         "bn_type_y": "divide",
+                         "bn_type_x": "divide",
+                         "masstype":null,
+                         "test_max_len":30,
+                         "bn_num_y":3,
+                         "bn_num_x":3,
+                         "crop_max_index":512,
+                         "in_path":["/mnt/xiaodong/1/xiaoxu/xiaoxu_reconstruct_dmp_vel_mo_field20240708/data/nbodykit/dmh_rsd0~1e-4<masstype><crop_max_index>/<index>.npy",
+                                    "/mnt/xiaodong/1/xiaoxu/xiaoxu_reconstruct_dmp_vel_mo_field20240708/data/nbodykit/dmh_rsd1e-4~1e-3<masstype><crop_max_index>/<index>.npy",
+                                    "/mnt/xiaodong/1/xiaoxu/xiaoxu_reconstruct_dmp_vel_mo_field20240708/data/nbodykit/dmh_rsd1e-3~2e-3<masstype><crop_max_index>/<index>.npy",
+                                    "/mnt/xiaodong/1/xiaoxu/xiaoxu_reconstruct_dmp_vel_mo_field20240708/data/nbodykit/dmh_rsd2e-3~3e-3<masstype><crop_max_index>/<index>.npy"],
+                         "out_path":["/mnt/xiaodong/1/xiaoxu/xiaoxu_reconstruct_dmp_vel_mo_field20240708/data/nbodykit/dmp<crop_max_index>/<index>.npy"]
+                        }
+}
+  

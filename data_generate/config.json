@@ -1,0 +1,18 @@
+{
+    "main_config":{
+        "load_dmh_dmp_type":"dmh_rsd",
+        "weight_type":null,
+        "cic_software":"nbodykit",
+        "save_path":"/Raid6/1b/xiaoxu/recon_vel/data/nbodykit",
+        "apply_crop_data":true,
+        "cal_linear_vel":true,
+        "skip_mesh_global_cic_data":false
+    },
+    "cic_config":{
+        
+    },
+    "crop_config":{"one_dim_split_subbox_num":[8,8,8],
+                   "global_max_index":512
+        
+    }
+}

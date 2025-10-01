@@ -1,0 +1,47 @@
+{
+    "main_config":{"model":"UNet_len_angle",
+                   "get_dataloader":"cic_data",
+                   "device_num":0,
+                   "loss_path_add_str":"dmp_vel_recon_without_hd_halo"},
+
+    "hyperparam_config":{"n_trials": 10,
+                         "calculate_loss_type": "final_average", 
+                         "using_test_as_criterion": true, 
+                         "using_train_as_criterion": false, 
+                         "using_time_as_criterion": false, 
+                         "calculate_loss_final_epochs_num":100,
+                         "sampler": "TPEsampler"},
+
+    "model_config":{"input_channels_number":8,
+                    "output_channels_number":4},
+                    
+    "train_config":{"loss_func": "Abs_Len_Loss", 
+                    "optimizer": null, 
+                    "epochs": 8000,
+                    "save_different_epoch_model":true,
+                    "per_save_model_epoch":160,
+                    "interrupt_early":true},
+
+    "dataloader_config":{"device": null,
+                         "batch_size_test":1,
+                         "bn_type_y": "divide",
+                         "bn_type_x": "divide",
+                         "masstype":null,
+                         "test_max_len":30,
+                         "bn_num_y":[800,1,1,1],
+                         "bn_num_x":[2,2,2,2,2,500,500,500],
+                         "load_index_max":64,
+                         "vel_or_mo":"velocity",
+                         "seperate_y_abs_angle":true,
+                         "root_path":"/Raid6/1b/xiaoxu/recon_vel/data/nbodykit",
+                         "in_path":[{"delta_or_vel_mo":"delta","root_path":"<root_path>","masstype":"<masstype>","load_dmh_dmp_type":"dmh_rsd_sparse_noise0~1e-4"},
+                                    {"delta_or_vel_mo":"delta","root_path":"<root_path>","masstype":"<masstype>","load_dmh_dmp_type":"dmh_rsd_sparse_noise1e-4~1e-3"},
+                                    {"delta_or_vel_mo":"delta","root_path":"<root_path>","masstype":"<masstype>","load_dmh_dmp_type":"dmh_rsd_sparse_noise1e-3~2e-3"},
+                                    {"delta_or_vel_mo":"delta","root_path":"<root_path>","masstype":"<masstype>","load_dmh_dmp_type":"dmh_rsd_sparse_noise2e-3~3e-3"},
+                                    {"delta_or_vel_mo":"delta","root_path":"<ml_root_path_noise>","masstype":null,"load_dmh_dmp_type":"dmp"},
+                                    {"delta_or_vel_mo":"vel_mo","root_path":"<root_path>","masstype":"<masstype>","load_dmh_dmp_type":"dmh_rsd_sparse_noise0~3e-3","vel_or_mo":"<vel_or_mo>","load_lv":true}],
+                         "out_path":[{"delta_or_vel_mo":"vel_mo","root_path":"<root_path>","masstype":null,"load_dmh_dmp_type":"dmp","vel_or_mo":"<vel_or_mo>"}],
+                         "lv_path":[{"delta_or_vel_mo":"vel_mo","root_path":"<root_path>","masstype":"<masstype>","load_dmh_dmp_type":"dmh_rsd_sparse_noise0~3e-3","vel_or_mo":"<vel_or_mo>","load_lv":true}]
+                        }
+}
+  

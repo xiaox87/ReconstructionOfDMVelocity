@@ -1,0 +1,37 @@
+{
+    "main_config":{"model":"EdgeGNN_example",
+                   "get_dataloader":"graph_data",
+                   "device_num":0,
+                   "loss_path_add_str":"ThisIsStrExample"},
+
+    "hyperparam_config":{"n_trials": 999,
+                         "calculate_loss_type": "final_average", 
+                         "using_test_as_criterion": true, 
+                         "using_train_as_criterion": false, 
+                         "using_time_as_criterion": false, 
+                         "calculate_loss_final_epochs_num":100,
+                         "study_name": "Velocity_reconstruction", 
+                         "sampler": "TPEsampler"},
+
+    "model_config":{"node_features_num":3,
+                    "output_channels_num":3,
+                    "pos_dim":3,
+                    "loop":true},
+                    
+    "train_config":{"loss_func": null, 
+                    "optimizer": null, 
+                    "epochs": 10000,
+                    "save_different_epoch_model":false,
+                    "interrupt_early":true},
+
+    "dataloader_config":{"device": null,
+                         "batch_size_test":1,
+                         "bn_type": "divide",
+                         "data_root": "/home/luoyu/project/SDSS_xx_gnn/alldata_crop/2024-2-1/",
+                         "gauss_sigma":0.025,
+                         "x_scale_list":[0.02, 0.035, 0.05, 0.065, 0.08, 0.095, 0.11, 0.125, 0.14, 0.155, 0.17, 0.185, 0.2],
+                         "test_max_len":30,
+                         "bn_y_num":300}
+
+}
+  
